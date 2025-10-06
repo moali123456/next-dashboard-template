@@ -1,0 +1,37 @@
+{
+  "HomePage": {
+    "title": "مرحبا بك"
+  },
+  "AboutPage": {
+    "title": "صفحة من نحن"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "logout": "تسجيل الخروج",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "submit": "إرسال",
+    "dashboard": "لوحة التحكم",
+    "email-address": "البريد الإلكتروني",
+    "type-here": "اكتب هنا ...",
+    "email-required": "البريد الإلكتروني مطلوب",
+    "password-required": "كلمة المرور مطلوبة",
+    "login-successful": "تم تسجيل الدخول بنجاح",
+    "login-failed": "فشل في تسجيل الدخول",
+    "logout-successfully": "تم تسجيل الخروج بنجاح",
+    "logout-failed": "فشل في تسجيل الخروج",
+    "something-went-wrong": "هناك خطأ ما"
+  },
+  "dashboard": {
+    "welcome-message": "مرحبا بك في الصفحة الرئيسية"
+  },
+  "sidebar": {
+    "dashboard": "الرئيسية",
+    "users": "المستخدمين",
+    "admins": "المشرفين",
+    "customers": "العملاء",
+    "advertisements": "إعلانات",
+    "contacts": "التواصل",
+    "about": "من نحن"
+  }
+}
