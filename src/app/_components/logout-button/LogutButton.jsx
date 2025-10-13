@@ -43,17 +43,17 @@ import { logout } from "@/lib/actions/logout";
 function LogoutButton({ className }) {
   const t = useTranslations("auth");
 
-  // const handleSubmit = async (formData) => {
-  //   try {
-  //     await logout(); // This won't actually work client-side
-  //   } catch (err) {
-  //     toast.error(t("something-went-wrong"));
-  //   }
-  // };
+  const handleSubmit = async (formData) => {
+    try {
+      await logout(); // This won't actually work client-side
+    } catch (err) {
+      toast.error(t("something-went-wrong"));
+    }
+  };
 
   return (
     <form action={logout}>
-      <button type="button" className={`${className} cursor-pointer`}>
+      <button type="submit" className={`${className} cursor-pointer`}>
         {t("logout")}
       </button>
     </form>
