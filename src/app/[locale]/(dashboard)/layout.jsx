@@ -22,7 +22,10 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { Toaster } from "@/components/ui/sonner";
 import MainSidebar from "../../_components/main-sidebar/main-sidebar";
+import { isLoggedIn } from "@/lib/auth";
+import { redirect } from "next/navigation";
 import "./../../globals.css";
 
 // This layout wraps pages for /[locale]
@@ -34,6 +37,13 @@ export default async function LocaleLayout({ children, params: { locale } }) {
 
   // Load translations for this locale
   const messages = await getMessages({ locale });
+
+  // check for token
+  const loggedIn = await isLoggedIn();
+
+  if (!loggedIn) {
+    redirect("/login");
+  }
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -78,6 +88,8 @@ export default async function LocaleLayout({ children, params: { locale } }) {
                       <LanguageSwitcher
                         currentLocale={locale}
                         availableLocales={routing.locales}
+                        className="cursor-pointer size-[35px]"
+                        imgStyle="h-full rounded-md object-cover"
                       />
                     </div>
                   </div>
@@ -87,6 +99,8 @@ export default async function LocaleLayout({ children, params: { locale } }) {
                   <LanguageSwitcher
                     currentLocale={locale}
                     availableLocales={routing.locales}
+                    className="cursor-pointer size-[35px]"
+                    imgStyle="h-full rounded-md object-cover"
                   />
 
                   <div className="flex gap-3 p-10">
@@ -106,6 +120,8 @@ export default async function LocaleLayout({ children, params: { locale } }) {
                 </div>
               </SidebarInset>
             </SidebarProvider>
+
+            <Toaster position="top-center" />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

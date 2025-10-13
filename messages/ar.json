@@ -20,7 +20,8 @@
     "login-failed": "فشل في تسجيل الدخول",
     "logout-successfully": "تم تسجيل الخروج بنجاح",
     "logout-failed": "فشل في تسجيل الخروج",
-    "something-went-wrong": "هناك خطأ ما"
+    "something-went-wrong": "هناك خطأ ما",
+    "invalid-email": "البريد الإلكتروني غير صحيح"
   },
   "dashboard": {
     "welcome-message": "مرحبا بك في الصفحة الرئيسية"

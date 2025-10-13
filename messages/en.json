@@ -20,7 +20,8 @@
     "login-failed": "Login failed",
     "logout-successfully": "Logged out successfully",
     "logout-failed": "Logout failed",
-    "something-went-wrong": "Something went wrong!"
+    "something-went-wrong": "Something went wrong!",
+    "invalid-email": "Invalid email"
   },
   "dashboard": {
     "welcome-message": "Welcome to your dashboard!"

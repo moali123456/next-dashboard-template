@@ -19,6 +19,7 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarRail,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import LogoutButton from "../logout-button/LogutButton";
 import Images from "../../../../public/assets/images/images";
@@ -29,6 +30,7 @@ function MainSidebar({ ...props }) {
   const locale = useLocale();
 
   const isRTL = locale === "ar";
+  const { state } = useSidebar(); // 'expanded' | 'collapsed'
 
   const data = {
     navMain: [
@@ -129,21 +131,23 @@ function MainSidebar({ ...props }) {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <div className="flex items-center space-x-3 p-2 rounded-lg hover:bg-muted cursor-default">
-              <div className="bg-[#b6e2bf] text-sidebar-primary-foreground flex items-center justify-center rounded-lg size-10 p-2">
+            <div className={state === "collapsed" ? "py-2" : "flex items-center space-x-1.5 p-2 rounded-lg hover:bg-muted cursor-default"}>
+              <div className={state === "collapsed" ? "size-auto" : "size-8"}>
                 <Image
                   src={Images.logoIcon}
                   alt="logo"
                   width={70}
                   height={70}
+                  className={state === "collapsed" ? "w-auto h-auto" : "w-20 h-auto"}
                 />
               </div>
               <div className="grid text-left text-sm leading-tight">
                 <Image
                   src={Images.textLogo}
                   alt="logo"
-                  width={70}
-                  height={50}
+                  width={100}
+                  height={60}
+                  className={state === "collapsed" ? "hidden" : "w-[100px] h-auto"}
                 />
                 {/* <span className="font-medium truncate">Acme Inc</span>
                 <span className="text-xs truncate">Enterprise Plan</span> */}
@@ -172,7 +176,7 @@ function MainSidebar({ ...props }) {
       {/* Footer */}
       <SidebarFooter>
         <div className="py-4 px-1.5">
-          <LogoutButton className="text-white bg-[#4ca161] py-3 px-6 rounded-lg text-base font-medium w-full" />
+          <LogoutButton className="text-white bg-[#0036b1] py-3 px-6 rounded-lg text-base font-medium w-full" />
         </div>
       </SidebarFooter>
 

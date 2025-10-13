@@ -43,9 +43,8 @@ export function NavMain({ items }) {
             const hasChildren = item.items && item.items.length > 0;
             const Icon = item.icon;
 
-            // Case 1: Has sub-items (collapsible)
             if (hasChildren) {
-              // When sidebar is collapsed → show custom tooltip with sublinks
+              // show custom tooltip 
               if (state === "collapsed") {
                 return (
                   <Tooltip key={item.title}>
@@ -83,7 +82,7 @@ export function NavMain({ items }) {
                 );
               }
 
-              // When expanded → behave as collapsible group (default behavior)
+              // When expanded
               return (
                 <Collapsible
                   key={item.title}
